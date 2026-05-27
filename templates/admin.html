@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-5xl mx-auto my-12 px-4">
+    
+    <div class="flex justify-between items-center border-b pb-4 mb-8">
+        <div>
+            <h1 class="text-3xl font-extrabold text-gray-900">Control Center</h1>
+            <p class="text-xs text-gray-500 mt-1">Logged in as Administrator</p>
+        </div>
+        <a href="/logout" class="text-sm bg-red-50 text-red-600 px-4 py-2 rounded-lg font-medium hover:bg-red-100 transition">Sign Out</a>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-1">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Quick Publish Project</h2>
+            <form method="POST" class="space-y-4 bg-white p-6 rounded-xl border border-gray-200 shadow-xs">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500">Project Title *</label>
+                    <input type="text" name="title" required class="w-full mt-1 p-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500">Technologies Used *</label>
+                    <input type="text" name="technologies" placeholder="Flask, SQLite" required class="w-full mt-1 p-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500">Description *</label>
+                    <textarea name="description" rows="3" required class="w-full mt-1 p-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500">GitHub Link</label>
+                    <input type="url" name="github_link" class="w-full mt-1 p-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2.5 rounded-lg font-semibold text-sm shadow hover:bg-blue-700 transition cursor-pointer">Publish Live</button>
+            </form>
+        </div>
+
+        <div class="lg:col-span-2">
+            <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                Recruiter Message Center 
+                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded-full font-bold">{{ messages|length }}</span>
+            </h2>
+
+            {% if messages|length == 0 %}
+            <div class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-12 text-center text-gray-400 text-sm">
+                No recruiter inquiries received yet. Your inbox is waiting!
+            </div>
+            {% else %}
+            <div class="space-y-4">
+                {% for msg in messages|reverse %}
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-xs space-y-2">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-base">{{ msg.name }}</h3>
+                            <a href="mailto:{{ msg.email }}" class="text-xs text-blue-600 hover:underline">{{ msg.email }}</a>
+                        </div>
+                        <span class="text-[10px] uppercase font-bold tracking-wider text-gray-400 bg-gray-100 px-2 py-1 rounded">Inquiry #{{ msg.id }}</span>
+                    </div>
+                    <p class="text-gray-700 text-sm leading-relaxed bg-gray-50 p-3 rounded border border-gray-100 whitespace-pre-line">
+                        {{ msg.message_text }}
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}
